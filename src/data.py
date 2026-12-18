@@ -10,19 +10,23 @@ from torch.utils.data import Dataset
 class SRDataset(Dataset):
     """Paires (LR, HR) generees a la volee a partir d'images haute resolution."""
 
-    def __init__(self, hr_dir, scale=4, patch_size=128, train=True, patches_per_image=16):
+    def __init__(self, hr_dir, scale=4, patch_size=128, train=True, patches_per_image=16, cache=False):
         assert patch_size % scale == 0
         self.files = sorted(glob.glob(f"{hr_dir}/*.png"))
         self.scale = scale
         self.ps = patch_size
         self.train = train
         self.n = patches_per_image
+        # cache=True garde les images decodees en memoire (environ 2,5 Go pour 300 images DIV2K) :
+        # evite de decoder un PNG 2K a chaque patch, ce qui accelere fortement l'entrainement.
+        self.cache = [np.array(Image.open(f).convert("RGB")) for f in self.files] if cache else None
 
     def __len__(self):
         return len(self.files) * self.n
 
     def __getitem__(self, idx):
-        img = Image.open(self.files[idx // self.n]).convert("RGB")
+        i = idx // self.n
+        img = Image.fromarray(self.cache[i]) if self.cache is not None else Image.open(self.files[i]).convert("RGB")
         w, h = img.size
         ps = self.ps
 
