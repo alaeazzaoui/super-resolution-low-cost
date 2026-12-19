@@ -114,6 +114,6 @@ Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attend
 - [x] Évaluation sur Set5 et Set14
 - [x] Diffusion légère
 - [ ] Catalogue des détails inventés (EDSR, GAN v1, GAN v2 et diffusion faits ; mesure chiffrée de l'incertitude à ajouter)
-- [ ] Démonstration interactive (fonctionnelle ; GAN v2, diffusion, zoom et vidéo à ajouter)
+- [ ] Démonstration interactive (5 méthodes, zoom et carte d'incertitude faits ; vidéo à enregistrer)
 - [ ] Mesure des temps de toutes les méthodes sur GPU
 - [ ] Rapport et soutenance
