@@ -53,7 +53,18 @@ Figures `results/catalogue_diffusion/` (Set5, 20 étapes DDIM).
 - Méthode : 8 tirages stochastiques (eta = 1) de la même image basse résolution. L'écart-type par pixel entre les tirages mesure ce que l'entrée ne détermine pas : là où il est élevé, le détail est **inventé** par le modèle.
 - Observation : l'écart-type est élevé sur les points et les nervures de l'aile du papillon, les plumes et le bec du toucan, les mailles du bonnet et les cheveux ; il est presque nul sur la peau et les fonds unis. Ces zones coïncident visuellement avec la carte d'erreur réelle.
 - Intérêt : contrairement aux GAN, la diffusion fournit elle-même un indicateur des zones où ses détails ne sont pas fiables, sans avoir besoin de l'image de référence.
-- Mesure chiffrée (corrélation entre incertitude et erreur, part de l'erreur dans les 10 % de pixels les plus incertains) : à compléter (`results/diffusion_incertitude.json`).
+- Mesure chiffrée sur Set5 (DDIM 20 étapes, η = 1, 4 tirages, erreur de la moyenne des tirages ; `results/diffusion_incertitude_set5.json`) :
+
+| Image | Corrélation incertitude / erreur | Part de l'erreur dans les 10 % de pixels les plus incertains |
+|---|---|---|
+| baby | 0,52 | 23 % |
+| bird | 0,54 | 24 % |
+| butterfly | 0,56 | 29 % |
+| head | 0,36 | 16 % |
+| woman | 0,57 | 32 % |
+| **Moyenne** | **0,51** | **25 %** (10 % si l'incertitude n'apportait aucune information) |
+
+- Figure : `results/catalogue_diffusion/Set5_butterfly.png` (écart-type entre 8 tirages). La même mesure sur Set14 reste à faire sur GPU.
 
 ## 7. Conclusion provisoire
 

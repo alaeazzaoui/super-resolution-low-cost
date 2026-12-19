@@ -1,0 +1,27 @@
+{
+  "Set5_baby.png": {
+    "correlation": 0.516,
+    "part_erreur_top10": 0.228
+  },
+  "Set5_bird.png": {
+    "correlation": 0.543,
+    "part_erreur_top10": 0.239
+  },
+  "Set5_butterfly.png": {
+    "correlation": 0.557,
+    "part_erreur_top10": 0.286
+  },
+  "Set5_head.png": {
+    "correlation": 0.358,
+    "part_erreur_top10": 0.156
+  },
+  "Set5_woman.png": {
+    "correlation": 0.573,
+    "part_erreur_top10": 0.322
+  },
+  "moyenne_Set5": {
+    "correlation": 0.509,
+    "part_erreur_top10": 0.246
+  },
+  "protocole": "CPU, DDIM 20 etapes, eta = 1, 4 tirages, erreur de la moyenne des tirages"
+}
