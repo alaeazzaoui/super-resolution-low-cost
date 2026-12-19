@@ -4,7 +4,7 @@
 
 - Images : Set5 et Set14, facteur ×4, version basse résolution créée par réduction bicubique.
 - Pour chaque image, la zone zoomée est choisie automatiquement : fenêtre de 64 × 64 pixels où l'erreur absolue du dernier modèle est maximale. Les zooms présentent donc le pire cas de chaque image, pas le comportement moyen.
-- Les figures complètes sont dans `results/catalogue/`.
+- Les figures complètes sont dans `results/catalogue/` (EDSR et GAN v1), `results/catalogue_gan_v2/` (avec GAN v2) et `results/catalogue_diffusion/` (cartes d'incertitude de la diffusion).
 
 ## 2. Types de défauts observés
 
@@ -36,7 +36,15 @@ Bilan : le GAN v1 remplace le flou par des textures et des contours nets, mais u
 
 ## 5. Cas du GAN v2
 
-À compléter : régénérer les figures avec `gan_v2_g.pt` et comparer aux cas ci-dessus (les franges colorées devraient disparaître grâce au poids L1 plus fort).
+Figures `results/catalogue_gan_v2/` (bicubique, EDSR léger, GAN v1 et GAN v2 côte à côte, poids `gan_v2_g.pt`). Zone zoomée : pire fenêtre du GAN v2 ; sur les trois images ci-dessous, elle coïncide avec celle du GAN v1.
+
+| Image | PSNR EDSR | PSNR GAN v1 | PSNR GAN v2 | Zone | Type | Observation |
+|---|---|---|---|---|---|---|
+| `Set5_baby` | 31,58 | 26,87 | 31,11 | Tricot du bonnet | Texture lissée, légèrement inventée | La teinte rosée et le damier marqué du GAN v1 disparaissent ; texture un peu plus nette qu'EDSR mais toujours en blocs réguliers, sans les boucles du tricot réel |
+| `Set5_butterfly` | 22,43 | 19,70 | 22,28 | Points de la base de l'aile | Structure inexacte | Les franges vertes et magenta du GAN v1 ont presque disparu ; taches plus contrastées qu'EDSR, mais toujours plus rondes que les taches irrégulières de la référence ; léger grain dans le noir |
+| `Set14_zebra` | 24,39 | 21,17 | 24,20 | Rayures de la patte | Structure inventée | Franges colorées fortement réduites, mais les rayures restent déplacées et d'orientation différente de la référence, comme pour le GAN v1 : l'erreur suit chaque rayure |
+
+Bilan : rééquilibrer les pertes (L1 dominante) corrige la dérive de couleur et ramène le PSNR près d'EDSR (−0,2 à −0,5 dB sur ces images). En revanche, les structures inventées sur les motifs fins et répétitifs (rayures) persistent : le poids L1 limite l'amplitude des détails ajoutés, pas leur exactitude.
 
 ## 6. Diffusion : carte d'incertitude
 
@@ -51,4 +59,5 @@ Figures `results/catalogue_diffusion/` (Set5, 20 étapes DDIM).
 
 - EDSR léger (perte L1) n'invente pas de détails visibles : ses défauts sont des textures lissées, des détails perdus et quelques structures inexactes sur les motifs répétitifs fins.
 - Le GAN v1 invente des textures et des structures nettes mais souvent fausses, avec une dérive de couleur.
+- Le GAN v2 corrige la dérive de couleur et reste proche d'EDSR en fidélité, mais invente encore des structures sur les motifs répétitifs fins.
 - La diffusion obtient le meilleur score perceptuel tout en restant proche d'EDSR en PSNR, et sa variabilité entre tirages localise les détails inventés.
