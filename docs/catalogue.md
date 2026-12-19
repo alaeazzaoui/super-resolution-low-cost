@@ -64,7 +64,28 @@ Figures `results/catalogue_diffusion/` (Set5, 20 étapes DDIM).
 | woman | 0,57 | 32 % |
 | **Moyenne** | **0,51** | **25 %** (10 % si l'incertitude n'apportait aucune information) |
 
-- Figure : `results/catalogue_diffusion/Set5_butterfly.png` (écart-type entre 8 tirages). La même mesure sur Set14 reste à faire sur GPU.
+- Même mesure sur Set14 (GPU T4 ; `results/diffusion_incertitude_set14.json`) :
+
+| Image | Corrélation incertitude / erreur | Part de l'erreur dans les 10 % de pixels les plus incertains |
+|---|---|---|
+| baboon | 0,41 | 16 % |
+| barbara | 0,32 | 19 % |
+| bridge | 0,32 | 16 % |
+| coastguard | 0,37 | 18 % |
+| comic | 0,43 | 19 % |
+| face | 0,36 | 16 % |
+| flowers | 0,52 | 24 % |
+| foreman | 0,55 | 35 % |
+| lenna | 0,54 | 24 % |
+| man | 0,45 | 22 % |
+| monarch | 0,62 | 37 % |
+| pepper | 0,51 | 24 % |
+| ppt3 | 0,70 | 56 % |
+| zebra | 0,41 | 20 % |
+| **Moyenne** | **0,47** | **25 %** |
+
+- La carte est la plus informative sur les contours nets et les motifs réguliers (ppt3 : 0,70 et 56 % ; monarch : 0,62 et 37 %) et la moins informative sur les textures aléatoires très denses (barbara, bridge : environ 0,32), où l'erreur est forte partout.
+- Figure : `results/catalogue_diffusion/Set5_butterfly.png` (écart-type entre 8 tirages).
 
 ## 7. Conclusion provisoire
 

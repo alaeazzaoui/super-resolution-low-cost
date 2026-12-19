@@ -1,0 +1,75 @@
+{
+  "protocole": "GPU Tesla T4 (Colab), images entieres x4, une passe de chauffe par methode, temps moyen par image, pic de memoire allouee sur le jeu (reseau LPIPS inclus), diffusion DDIM 20 etapes seed 0",
+  "resultats": {
+    "Set5/bicubique": {
+      "psnr": 26.886,
+      "ssim": 0.794,
+      "lpips": 0.3419,
+      "time_ms": 0.3,
+      "vram_mo": 147.2
+    },
+    "Set14/bicubique": {
+      "psnr": 24.355,
+      "ssim": 0.6909,
+      "lpips": 0.4433,
+      "time_ms": 0.5,
+      "vram_mo": 187.9
+    },
+    "Set5/edsr_light": {
+      "psnr": 27.856,
+      "ssim": 0.8204,
+      "lpips": 0.2739,
+      "time_ms": 11.8,
+      "vram_mo": 218.1
+    },
+    "Set14/edsr_light": {
+      "psnr": 25.044,
+      "ssim": 0.7189,
+      "lpips": 0.3831,
+      "time_ms": 18.1,
+      "vram_mo": 300.3
+    },
+    "Set5/gan_v1": {
+      "psnr": 24.587,
+      "ssim": 0.6934,
+      "lpips": 0.1759,
+      "time_ms": 9.3,
+      "vram_mo": 218.1
+    },
+    "Set14/gan_v1": {
+      "psnr": 22.915,
+      "ssim": 0.6302,
+      "lpips": 0.2766,
+      "time_ms": 17.4,
+      "vram_mo": 300.3
+    },
+    "Set5/gan_v2": {
+      "psnr": 27.69,
+      "ssim": 0.8159,
+      "lpips": 0.1839,
+      "time_ms": 9.2,
+      "vram_mo": 218.1
+    },
+    "Set14/gan_v2": {
+      "psnr": 24.961,
+      "ssim": 0.7162,
+      "lpips": 0.283,
+      "time_ms": 17.4,
+      "vram_mo": 300.3
+    },
+    "Set5/diffusion_20_etapes": {
+      "psnr": 27.83,
+      "ssim": 0.8311,
+      "lpips": 0.1076,
+      "time_ms": 2108.8,
+      "vram_mo": 979.5
+    },
+    "Set14/diffusion_20_etapes": {
+      "psnr": 24.827,
+      "ssim": 0.704,
+      "lpips": 0.1784,
+      "time_ms": 4530.5,
+      "vram_mo": 1499.9
+    }
+  }
+}

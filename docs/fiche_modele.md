@@ -27,7 +27,7 @@ Diffusion : le réseau génère le résidu HR − bicubique, multiplié par 8 (�
 
 ## 3. Performances
 
-Images entières, ×4 (temps : CPU pour bicubique, EDSR et GAN ; GPU T4 pour la diffusion).
+Images entières, ×4. Temps et mémoire mesurés sur le même GPU T4 : voir `README.md`.
 
 | Méthode | Set5 PSNR | Set5 SSIM | Set5 LPIPS | Set14 PSNR | Set14 SSIM | Set14 LPIPS |
 |---|---|---|---|---|---|---|
@@ -53,10 +53,10 @@ Détails, validation et temps : `README.md` et `results/comparaison.csv`.
 
 - Entraînement court et sur un petit jeu de données (300 images) : gain modeste d'EDSR par rapport au bicubique.
 - Budgets inégaux : la diffusion a 15 fois plus de paramètres et a été entraînée plus longtemps que les autres modèles.
-- La diffusion est lente : 20 passages du réseau par image (2,6 s par image de Set5 sur GPU T4).
+- La diffusion est lente : 20 passages du réseau par image (2,1 s par image de Set5 sur GPU T4, contre 12 ms pour EDSR).
 - Un seul entraînement par modèle : pas d'estimation de la variabilité des résultats.
 - Les GAN et la diffusion peuvent produire des textures plausibles mais inexactes (voir `docs/catalogue.md` et `docs/ethique.md`).
-- Mesure de la mémoire GPU incluant probablement le réseau LPIPS chargé sur le GPU.
+- Mesure de la mémoire GPU incluant le réseau LPIPS chargé sur le GPU (environ 150 Mo).
 
 ## 7. Fichiers
 

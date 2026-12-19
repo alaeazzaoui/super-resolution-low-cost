@@ -7,13 +7,13 @@ Validation (50 patches),diffusion_5_etapes,26.9439,0.7594,0.2329,83.2313,GPU T4
 Validation (50 patches),diffusion_10_etapes,26.2216,0.7302,0.1783,163.8824,GPU T4
 Validation (50 patches),diffusion_20_etapes,25.6189,0.7045,0.1641,340.5431,GPU T4
 Validation (50 patches),diffusion_50_etapes,25.1453,0.6823,0.1635,919.3816,GPU T4
-Set5 (images entières),bicubique,26.8857,0.794,0.3419,11.3392,CPU
-Set5 (images entières),edsr_light,27.856,0.8204,0.2739,414.9975,CPU
-Set5 (images entières),gan_v1,24.5865,0.6934,0.1759,381.9155,CPU
-Set5 (images entières),gan_v2,27.6902,0.8159,0.1839,309.0854,CPU
-Set5 (images entières),diffusion_20_etapes,27.83,0.8311,0.1076,2589.1048,GPU T4
-Set14 (images entières),bicubique,24.3555,0.6909,0.4433,12.7135,CPU
-Set14 (images entières),edsr_light,25.044,0.7189,0.3831,1020.6761,CPU
-Set14 (images entières),gan_v1,22.915,0.6302,0.2766,558.9227,CPU
-Set14 (images entières),gan_v2,24.9607,0.7162,0.283,688.9624,CPU
-Set14 (images entières),diffusion_20_etapes,24.8269,0.704,0.1784,5171.638,GPU T4
+Set5 (images entières),bicubique,26.8857,0.794,0.3419,0.3,GPU T4
+Set5 (images entières),edsr_light,27.856,0.8204,0.2739,11.8,GPU T4
+Set5 (images entières),gan_v1,24.5865,0.6934,0.1759,9.3,GPU T4
+Set5 (images entières),gan_v2,27.6902,0.8159,0.1839,9.2,GPU T4
+Set5 (images entières),diffusion_20_etapes,27.83,0.8311,0.1076,2108.8,GPU T4
+Set14 (images entières),bicubique,24.3555,0.6909,0.4433,0.5,GPU T4
+Set14 (images entières),edsr_light,25.044,0.7189,0.3831,18.1,GPU T4
+Set14 (images entières),gan_v1,22.915,0.6302,0.2766,17.4,GPU T4
+Set14 (images entières),gan_v2,24.9607,0.7162,0.283,17.4,GPU T4
+Set14 (images entières),diffusion_20_etapes,24.8269,0.704,0.1784,4530.5,GPU T4

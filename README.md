@@ -64,18 +64,20 @@ Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attend
 
 ### 6.1 Images entières (Set5 et Set14, ×4)
 
-| Jeu | Méthode | PSNR (dB) | SSIM | LPIPS | Temps (ms) | Appareil |
+| Jeu | Méthode | PSNR (dB) | SSIM | LPIPS | Temps par image (ms) | Mémoire GPU (Mo) |
 |---|---|---|---|---|---|---|
-| Set5 | Bicubique | 26,886 | 0,7940 | 0,3419 | 11 | CPU |
-| Set5 | EDSR léger | 27,856 | 0,8204 | 0,2739 | 415 | CPU |
-| Set5 | GAN v1 | 24,587 | 0,6934 | 0,1759 | 382 | CPU |
-| Set5 | GAN v2 | 27,690 | 0,8159 | 0,1839 | 309 | CPU |
-| Set5 | Diffusion (20 étapes) | 27,830 | 0,8311 | **0,1076** | 2 589 | GPU T4 |
-| Set14 | Bicubique | 24,356 | 0,6909 | 0,4433 | 13 | CPU |
-| Set14 | EDSR léger | 25,044 | 0,7189 | 0,3831 | 1 021 | CPU |
-| Set14 | GAN v1 | 22,915 | 0,6302 | 0,2766 | 559 | CPU |
-| Set14 | GAN v2 | 24,961 | 0,7162 | 0,2830 | 689 | CPU |
-| Set14 | Diffusion (20 étapes) | 24,827 | 0,7040 | **0,1784** | 5 172 | GPU T4 |
+| Set5 | Bicubique | 26,886 | 0,7940 | 0,3419 | 0,3 | 147,2 |
+| Set5 | EDSR léger | 27,856 | 0,8204 | 0,2739 | 11,8 | 218,1 |
+| Set5 | GAN v1 | 24,587 | 0,6934 | 0,1759 | 9,3 | 218,1 |
+| Set5 | GAN v2 | 27,690 | 0,8159 | 0,1839 | 9,2 | 218,1 |
+| Set5 | Diffusion (20 étapes) | 27,830 | 0,8311 | **0,1076** | 2 108,8 | 979,5 |
+| Set14 | Bicubique | 24,355 | 0,6909 | 0,4433 | 0,5 | 187,9 |
+| Set14 | EDSR léger | 25,044 | 0,7189 | 0,3831 | 18,1 | 300,3 |
+| Set14 | GAN v1 | 22,915 | 0,6302 | 0,2766 | 17,4 | 300,3 |
+| Set14 | GAN v2 | 24,961 | 0,7162 | 0,2830 | 17,4 | 300,3 |
+| Set14 | Diffusion (20 étapes) | 24,827 | 0,7040 | **0,1784** | 4 530,5 | 1 499,9 |
+
+Mesures sur le même GPU Tesla T4 (Colab), temps moyen par image après une passe de chauffe, pic de mémoire allouée sur le jeu (réseau LPIPS inclus, d'où environ 150 Mo même pour le bicubique). Détail : `results/mesures_gpu_t4.json`.
 
 ### 6.2 Validation (50 patches centraux de 128 × 128, GPU T4)
 
@@ -98,7 +100,7 @@ Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attend
 
 ### 6.4 Précautions
 
-- Les temps CPU et GPU ne sont pas comparables entre eux. Une mesure de toutes les méthodes sur GPU reste à faire.
+- La diffusion (20 étapes) est environ 180 à 250 fois plus lente qu'EDSR sur images entières (2,1 s contre 11,8 ms par image de Set5 sur T4).
 - Budgets différents : la diffusion a 15 fois plus de paramètres et a été entraînée plus longtemps qu'EDSR et le GAN. Une partie de l'écart vient de ce budget, pas seulement de la méthode.
 - Métriques en RGB sur l'image entière : non comparables aux valeurs publiées, qui utilisent en général le canal Y et excluent les bords.
 - Un seul entraînement par modèle : pas de barres d'erreur.
@@ -113,7 +115,7 @@ Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attend
 - [x] GAN (v1 et v2)
 - [x] Évaluation sur Set5 et Set14
 - [x] Diffusion légère
-- [ ] Catalogue des détails inventés (EDSR, GAN v1, GAN v2 et diffusion faits ; mesure chiffrée de l'incertitude à ajouter)
+- [x] Catalogue des détails inventés (EDSR, GAN v1, GAN v2, diffusion et mesure chiffrée de l'incertitude sur Set5 et Set14)
 - [x] Démonstration interactive (`demo/app.py`, 5 méthodes, zoom, carte d'incertitude) et vidéo (`demo/demo.mp4`)
-- [ ] Mesure des temps de toutes les méthodes sur GPU
-- [ ] Rapport et soutenance
+- [x] Mesure des temps et de la mémoire de toutes les méthodes sur le même GPU
+- [x] Rapport (`report/`) et support de soutenance

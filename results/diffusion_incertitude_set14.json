@@ -1,0 +1,63 @@
+{
+  "Set14_baboon.png": {
+    "correlation": 0.413,
+    "part_erreur_top10": 0.162
+  },
+  "Set14_barbara.png": {
+    "correlation": 0.316,
+    "part_erreur_top10": 0.192
+  },
+  "Set14_bridge.png": {
+    "correlation": 0.318,
+    "part_erreur_top10": 0.159
+  },
+  "Set14_coastguard.png": {
+    "correlation": 0.372,
+    "part_erreur_top10": 0.182
+  },
+  "Set14_comic.png": {
+    "correlation": 0.435,
+    "part_erreur_top10": 0.189
+  },
+  "Set14_face.png": {
+    "correlation": 0.359,
+    "part_erreur_top10": 0.157
+  },
+  "Set14_flowers.png": {
+    "correlation": 0.522,
+    "part_erreur_top10": 0.237
+  },
+  "Set14_foreman.png": {
+    "correlation": 0.554,
+    "part_erreur_top10": 0.347
+  },
+  "Set14_lenna.png": {
+    "correlation": 0.544,
+    "part_erreur_top10": 0.244
+  },
+  "Set14_man.png": {
+    "correlation": 0.453,
+    "part_erreur_top10": 0.22
+  },
+  "Set14_monarch.png": {
+    "correlation": 0.619,
+    "part_erreur_top10": 0.368
+  },
+  "Set14_pepper.png": {
+    "correlation": 0.512,
+    "part_erreur_top10": 0.239
+  },
+  "Set14_ppt3.png": {
+    "correlation": 0.697,
+    "part_erreur_top10": 0.564
+  },
+  "Set14_zebra.png": {
+    "correlation": 0.409,
+    "part_erreur_top10": 0.2
+  },
+  "moyenne_Set14": {
+    "correlation": 0.466,
+    "part_erreur_top10": 0.247
+  },
+  "protocole": "GPU T4, DDIM 20 etapes, eta = 1, 4 tirages, erreur de la moyenne des tirages"
+}
