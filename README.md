@@ -53,33 +53,56 @@ Les données et les points de sauvegarde des modèles sont conservés sur Google
 | Méthode | Description |
 |---|---|
 | Bicubique | Interpolation bicubique, référence de comparaison |
-| EDSR léger | Réseau résiduel (8 blocs, 64 canaux), `PixelShuffle`, perte L1 |
-| GAN | EDSR affiné avec un discriminateur, une perte perceptuelle VGG19 et une perte adversariale |
-| Diffusion légère | À venir |
+| EDSR léger | Réseau résiduel (8 blocs, 64 canaux, 0,9 M de paramètres), `PixelShuffle`, perte L1, 10 époques |
+| GAN v1 | EDSR affiné avec un discriminateur : 0,01 × L1 + perte perceptuelle VGG19 + 0,005 × perte adversariale, 10 époques |
+| GAN v2 | Pertes rééquilibrées : 1 × L1 + 0,1 × perceptuelle + 0,001 × adversariale, discriminateur à normalisation spectrale, 20 époques |
+| Diffusion légère | Inspirée de SR3 : U-Net compact (14,1 M de paramètres) qui génère le résidu HR − bicubique, conditionné par l'image bicubique. Planning cosinus (T = 1 000), v-prediction, poids EMA, génération DDIM en 5 à 50 étapes, 20 000 itérations (`src/diffusion.py`) |
 
 ## 6. Résultats
 
-Évaluation sur 50 patches centraux de 128 × 128 (validation), facteur ×4.
+Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attendue, un LPIPS bas indique une meilleure proximité visuelle perçue. Tableau complet : `results/comparaison.csv`.
 
-| Méthode | PSNR (dB) | SSIM | LPIPS | Temps (ms) | VRAM (Mo) |
-|---|---|---|---|---|---|
-| Bicubique | 25,881 | 0,7122 | 0,456 | 1,70 | n/a |
-| EDSR léger | 26,407 | 0,7428 | 0,384 | 2,88 | 39,8 |
-| GAN | En cours | En cours | En cours | En cours | En cours |
-| Diffusion légère | À venir | À venir | À venir | À venir | À venir |
+### 6.1 Images entières (Set5 et Set14, ×4)
 
-Un PSNR et un SSIM élevés indiquent une meilleure fidélité à l'image attendue, un LPIPS bas indique une meilleure proximité visuelle perçue.
+| Jeu | Méthode | PSNR (dB) | SSIM | LPIPS | Temps (ms) | Appareil |
+|---|---|---|---|---|---|---|
+| Set5 | Bicubique | 26,886 | 0,7940 | 0,3419 | 11 | CPU |
+| Set5 | EDSR léger | 27,856 | 0,8204 | 0,2739 | 415 | CPU |
+| Set5 | GAN v1 | 24,587 | 0,6934 | 0,1759 | 382 | CPU |
+| Set5 | GAN v2 | 27,690 | 0,8159 | 0,1839 | 309 | CPU |
+| Set5 | Diffusion (20 étapes) | 27,830 | 0,8311 | **0,1076** | 2 589 | GPU T4 |
+| Set14 | Bicubique | 24,356 | 0,6909 | 0,4433 | 13 | CPU |
+| Set14 | EDSR léger | 25,044 | 0,7189 | 0,3831 | 1 021 | CPU |
+| Set14 | GAN v1 | 22,915 | 0,6302 | 0,2766 | 559 | CPU |
+| Set14 | GAN v2 | 24,961 | 0,7162 | 0,2830 | 689 | CPU |
+| Set14 | Diffusion (20 étapes) | 24,827 | 0,7040 | **0,1784** | 5 172 | GPU T4 |
 
-Évaluation sur images entières (Set5 et Set14), facteur ×4, métriques calculées en RGB. Temps mesurés sur CPU pour les deux méthodes (comparaison valable).
+### 6.2 Validation (50 patches centraux de 128 × 128, GPU T4)
 
-| Jeu | Méthode | PSNR (dB) | SSIM | LPIPS | Temps CPU (ms) |
-|---|---|---|---|---|---|
-| Set5 | Bicubique | 26,886 | 0,7940 | 0,3419 | 11 |
-| Set5 | EDSR léger | 27,856 | 0,8204 | 0,2739 | 415 |
-| Set14 | Bicubique | 24,356 | 0,6909 | 0,4433 | 13 |
-| Set14 | EDSR léger | 25,044 | 0,7189 | 0,3831 | 1 021 |
+| Méthode | PSNR (dB) | SSIM | LPIPS | Temps par patch (ms) |
+|---|---|---|---|---|
+| Bicubique (CPU) | 25,881 | 0,7122 | 0,456 | 1,7 |
+| EDSR léger | 26,407 | 0,7428 | 0,384 | 2,9 |
+| GAN v1 | 23,949 | 0,6488 | 0,259 | 2,4 |
+| GAN v2 | 26,203 | 0,7339 | 0,264 | 2,9 |
+| Diffusion, 5 étapes | 26,944 | 0,7594 | 0,233 | 83 |
+| Diffusion, 10 étapes | 26,222 | 0,7302 | 0,178 | 164 |
+| Diffusion, 20 étapes | 25,619 | 0,7045 | 0,164 | 341 |
+| Diffusion, 50 étapes | 25,145 | 0,6823 | 0,164 | 919 |
 
-Ces valeurs ne sont pas comparables à celles publiées dans la littérature, qui utilisent en général le canal Y et excluent les bords de l'image.
+### 6.3 Principaux constats
+
+- **GAN v1 → v2** : la chute de PSNR du GAN v1 venait surtout du déséquilibre des pertes, qui laissait dériver les couleurs (biais moyen par canal de 0,024 contre 0,002 pour EDSR sur Set5). Le GAN v2 garde presque la fidélité d'EDSR (−0,1 à −0,2 dB) avec un LPIPS proche du GAN v1.
+- **Diffusion** : meilleur LPIPS du projet (0,108 sur Set5) avec un PSNR proche d'EDSR. Plus le nombre d'étapes augmente, plus le LPIPS baisse et plus le PSNR baisse : c'est le compromis distorsion / perception. Le gain s'arrête vers 20 étapes ; 50 étapes coûtent 2,7 fois plus pour le même LPIPS.
+- **Détails inventés** : en tirant plusieurs variantes de la diffusion, l'écart-type entre tirages se concentre sur les textures fines et les contours, aux mêmes endroits que l'erreur réelle. Voir `docs/catalogue.md`.
+
+### 6.4 Précautions
+
+- Les temps CPU et GPU ne sont pas comparables entre eux. Une mesure de toutes les méthodes sur GPU reste à faire.
+- Budgets différents : la diffusion a 15 fois plus de paramètres et a été entraînée plus longtemps qu'EDSR et le GAN. Une partie de l'écart vient de ce budget, pas seulement de la méthode.
+- Métriques en RGB sur l'image entière : non comparables aux valeurs publiées, qui utilisent en général le canal Y et excluent les bords.
+- Un seul entraînement par modèle : pas de barres d'erreur.
+- La VRAM mesurée sur la validation inclut le réseau LPIPS.
 
 ## 7. Avancement
 
@@ -87,9 +110,10 @@ Ces valeurs ne sont pas comparables à celles publiées dans la littérature, qu
 - [x] Préparation des données et dataset de patches
 - [x] Baseline bicubique et métriques
 - [x] Réseau EDSR léger
-- [ ] GAN
+- [x] GAN (v1 et v2)
 - [x] Évaluation sur Set5 et Set14
-- [ ] Diffusion légère
-- [ ] Catalogue des détails inventés
-- [ ] Démonstration interactive
+- [x] Diffusion légère
+- [ ] Catalogue des détails inventés (EDSR, GAN v1 et diffusion faits ; GAN v2 à ajouter)
+- [ ] Démonstration interactive (fonctionnelle ; GAN v2, diffusion, zoom et vidéo à ajouter)
+- [ ] Mesure des temps de toutes les méthodes sur GPU
 - [ ] Rapport et soutenance

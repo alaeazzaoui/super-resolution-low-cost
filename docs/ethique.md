@@ -22,7 +22,7 @@ Mesure prévue : un catalogue des cas où le modèle invente des structures, ave
 
 ## 4. Coût environnemental
 
-L'entraînement est volontairement léger : réseau de petite taille, quelques dizaines de minutes de GPU T4. Les expériences supplémentaires augmentent la consommation d'énergie : les essais sont limités au nécessaire.
+L'entraînement reste léger : quelques dizaines de minutes de GPU T4 pour EDSR, de l'ordre de deux heures pour le GAN v2 et environ 2 h 40 pour la diffusion. La diffusion coûte aussi davantage à l'usage (20 passages du réseau par image). Les expériences supplémentaires augmentent la consommation d'énergie : les essais sont limités au nécessaire.
 
 ## 5. Transparence
 

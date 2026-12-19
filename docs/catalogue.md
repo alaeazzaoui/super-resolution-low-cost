@@ -22,10 +22,33 @@
 | `Set5_bird` | 28,33 | 29,37 | Œil du toucan | Détail perdu | Contours plus nets, mais le reflet blanc de la pupille est absent dans le bicubique comme dans EDSR |
 | `Set5_butterfly` | 21,10 | 22,43 | Points de la base de l'aile | Structure inexacte | Taches irrégulières remplacées par des formes plus rondes en anneaux ; erreur concentrée autour de chaque tache |
 
-## 4. Cas du GAN
+## 4. Cas du GAN v1
 
-À compléter après l'entraînement du GAN : comparer, sur les mêmes images, la netteté gagnée et les structures ajoutées par rapport à la référence.
+Figures `results/catalogue/` (colonne « GAN », poids `gan_g.pt`). Zone zoomée : pire fenêtre du GAN.
 
-## 5. Conclusion provisoire
+| Image | PSNR EDSR | PSNR GAN v1 | Zone | Type | Observation |
+|---|---|---|---|---|---|
+| `Set5_baby` | 31,58 | 26,87 | Tricot du bonnet | Texture inventée | Les mailles sont remplacées par une trame régulière en damier, plus nette qu'EDSR mais sans rapport avec le tricot de la référence ; teinte rosée ajoutée |
+| `Set5_butterfly` | 22,43 | 19,70 | Points de la base de l'aile | Structure inexacte + couleur | Taches nettes mais entourées de franges vertes et magenta absentes de la référence ; grain ajouté dans les zones sombres |
+| `Set14_zebra` | 24,39 | 21,17 | Rayures de la patte | Structure inventée | Rayures nettes mais déplacées et d'orientation différente de la référence, avec franges colorées ; l'erreur suit chaque rayure |
 
-Avec une perte L1, EDSR léger corrige le flou sans ajouter de détails visibles : les défauts sont des textures lissées, des détails perdus et quelques structures inexactes sur les motifs répétitifs fins. Le risque de détails inventés devrait être plus élevé avec le GAN.
+Bilan : le GAN v1 remplace le flou par des textures et des contours nets, mais une partie de ces détails est fausse (position, orientation, couleur). La dérive de couleur est confirmée par la mesure du biais moyen par canal sur Set5 : 0,024 pour le GAN v1 contre 0,002 pour EDSR.
+
+## 5. Cas du GAN v2
+
+À compléter : régénérer les figures avec `gan_v2_g.pt` et comparer aux cas ci-dessus (les franges colorées devraient disparaître grâce au poids L1 plus fort).
+
+## 6. Diffusion : carte d'incertitude
+
+Figures `results/catalogue_diffusion/` (Set5, 20 étapes DDIM).
+
+- Méthode : 8 tirages stochastiques (eta = 1) de la même image basse résolution. L'écart-type par pixel entre les tirages mesure ce que l'entrée ne détermine pas : là où il est élevé, le détail est **inventé** par le modèle.
+- Observation : l'écart-type est élevé sur les points et les nervures de l'aile du papillon, les plumes et le bec du toucan, les mailles du bonnet et les cheveux ; il est presque nul sur la peau et les fonds unis. Ces zones coïncident visuellement avec la carte d'erreur réelle.
+- Intérêt : contrairement aux GAN, la diffusion fournit elle-même un indicateur des zones où ses détails ne sont pas fiables, sans avoir besoin de l'image de référence.
+- Mesure chiffrée (corrélation entre incertitude et erreur, part de l'erreur dans les 10 % de pixels les plus incertains) : à compléter (`results/diffusion_incertitude.json`).
+
+## 7. Conclusion provisoire
+
+- EDSR léger (perte L1) n'invente pas de détails visibles : ses défauts sont des textures lissées, des détails perdus et quelques structures inexactes sur les motifs répétitifs fins.
+- Le GAN v1 invente des textures et des structures nettes mais souvent fausses, avec une dérive de couleur.
+- La diffusion obtient le meilleur score perceptuel tout en restant proche d'EDSR en PSNR, et sa variabilité entre tirages localise les détails inventés.

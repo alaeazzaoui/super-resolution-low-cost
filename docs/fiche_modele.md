@@ -5,29 +5,39 @@
 | Élément | Valeur |
 |---|---|
 | Tâche | Super-résolution d'image unique, facteur ×4 |
-| Architecture | EDSR léger : 8 blocs résiduels, 64 canaux, agrandissement par `PixelShuffle` (2 étapes ×2) |
+| Architectures | EDSR léger : 8 blocs résiduels, 64 canaux, agrandissement par `PixelShuffle` (2 étapes ×2), 0,9 M de paramètres. Les GAN réutilisent ce générateur. Diffusion : U-Net compact sans attention, 14,1 M de paramètres |
 | Entrée | Image RGB basse résolution (valeurs entre 0 et 1) |
 | Sortie | Image RGB haute résolution, 4 fois plus grande en largeur et en hauteur |
 | Cadre | Projet académique, EMSI Rabat |
 
 ## 2. Entraînement
 
-| Paramètre | EDSR léger | GAN (affinage) |
-|---|---|---|
-| Données | 300 images DIV2K, patches 128 × 128 | Identiques |
-| Taille de lot | 16 | 16 |
-| Optimiseur | Adam, taux d'apprentissage 2e-4 | Adam, taux d'apprentissage 1e-4 (G et D) |
-| Perte | L1 | 0,01 × L1 + perte perceptuelle VGG19 + 0,005 × perte adversariale |
-| Durée | 10 époques | 10 époques |
-| Matériel | GPU T4 (Google Colab) | GPU T4 (Google Colab) |
+| Paramètre | EDSR léger | GAN v1 | GAN v2 | Diffusion légère |
+|---|---|---|---|---|
+| Données | 300 images DIV2K, patches 128 × 128 | Identiques | Identiques | Identiques |
+| Initialisation | Aléatoire | EDSR léger | EDSR léger | Aléatoire |
+| Taille de lot | 16 | 16 | 16 | 16 |
+| Optimiseur | Adam, 2e-4 | Adam, 1e-4 (G et D) | Adam, 1e-4 (G et D) | AdamW, 2e-4, précision mixte, EMA 0,999 |
+| Perte | L1 | 0,01 × L1 + perceptuelle VGG19 + 0,005 × adversariale | 1 × L1 + 0,1 × perceptuelle + 0,001 × adversariale | Erreur quadratique sur v (v-prediction) |
+| Discriminateur | — | Convolutif | Convolutif, normalisation spectrale | — |
+| Durée | 10 époques | 10 époques | 20 époques | 20 000 itérations (environ 2 h 40) |
+| Matériel | GPU T4 (Google Colab) | GPU T4 | GPU T4 | GPU T4, 5,4 Go de VRAM en entraînement |
 
-## 3. Performances (validation, 50 patches de 128 × 128)
+Diffusion : le réseau génère le résidu HR − bicubique, multiplié par 8 (écart-type mesuré du résidu : 0,0425), planning cosinus sur 1 000 pas, génération DDIM en 5 à 50 étapes.
 
-| Méthode | PSNR (dB) | SSIM | LPIPS | Temps (ms) | VRAM (Mo) |
-|---|---|---|---|---|---|
-| Bicubique | 25,881 | 0,7122 | 0,456 | 1,70 | n/a |
-| EDSR léger | 26,407 | 0,7428 | 0,384 | 2,88 | 39,8 |
-| GAN | À compléter | À compléter | À compléter | À compléter | À compléter |
+## 3. Performances
+
+Images entières, ×4 (temps : CPU pour bicubique, EDSR et GAN ; GPU T4 pour la diffusion).
+
+| Méthode | Set5 PSNR | Set5 SSIM | Set5 LPIPS | Set14 PSNR | Set14 SSIM | Set14 LPIPS |
+|---|---|---|---|---|---|---|
+| Bicubique | 26,886 | 0,7940 | 0,3419 | 24,356 | 0,6909 | 0,4433 |
+| EDSR léger | 27,856 | 0,8204 | 0,2739 | 25,044 | 0,7189 | 0,3831 |
+| GAN v1 | 24,587 | 0,6934 | 0,1759 | 22,915 | 0,6302 | 0,2766 |
+| GAN v2 | 27,690 | 0,8159 | 0,1839 | 24,961 | 0,7162 | 0,2830 |
+| Diffusion (20 étapes) | 27,830 | 0,8311 | 0,1076 | 24,827 | 0,7040 | 0,1784 |
+
+Détails, validation et temps : `README.md` et `results/comparaison.csv`.
 
 ## 4. Usages prévus
 
@@ -41,12 +51,13 @@
 
 ## 6. Limites connues
 
-- Entraînement court et sur un petit jeu de données (300 images) : gain modeste par rapport au bicubique.
-- Évaluation sur des patches centraux, pas sur des images entières.
+- Entraînement court et sur un petit jeu de données (300 images) : gain modeste d'EDSR par rapport au bicubique.
+- Budgets inégaux : la diffusion a 15 fois plus de paramètres et a été entraînée plus longtemps que les autres modèles.
+- La diffusion est lente : 20 passages du réseau par image (2,6 s par image de Set5 sur GPU T4).
 - Un seul entraînement par modèle : pas d'estimation de la variabilité des résultats.
-- Les modèles entraînés avec une perte adversariale peuvent produire des textures plausibles mais inexactes (voir `docs/ethique.md`).
+- Les GAN et la diffusion peuvent produire des textures plausibles mais inexactes (voir `docs/catalogue.md` et `docs/ethique.md`).
 - Mesure de la mémoire GPU incluant probablement le réseau LPIPS chargé sur le GPU.
 
 ## 7. Fichiers
 
-Les points de sauvegarde (`edsr_light.pt`, `gan_g.pt`, `gan_d.pt`) sont conservés sur Google Drive et ne sont pas versionnés dans Git.
+Les points de sauvegarde (`edsr_light.pt`, `gan_g.pt`, `gan_d.pt`, `gan_v2_g.pt`, `gan_v2_state.pt`, `diffusion_ema.pt`, `diffusion_state.pt`) sont conservés sur Google Drive et ne sont pas versionnés dans Git.
