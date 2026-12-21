@@ -180,4 +180,5 @@ with gr.Blocks(title="Super-résolution à faible coût") as demo:
         s.change(update_zoom, [state, cx, cy, size], [zoom_bic, zoom_model])
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    # Lien public gradio.live seulement sur demande (SR_SHARE=1), par exemple sur Colab
+    demo.launch(share=os.environ.get("SR_SHARE") == "1", inbrowser=True)
