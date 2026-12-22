@@ -2,7 +2,7 @@
 
 Projet d'IA générative visuelle : agrandir une image basse résolution (×4) en limitant les détails inventés, avec un budget GPU de 12 Go de VRAM maximum (Google Colab).
 
-Auteur : Alae AZZAOUI, EMSI Rabat (5e année, Intelligence Artificielle et Data Science).
+Auteurs : Alae AZZAOUI et Saad BERRHOUT, EMSI Rabat (5e année, Intelligence Artificielle et Data Science).
 
 ## 1. Objectifs
 
